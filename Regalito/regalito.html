@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mai lof</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ff6b8133;
+            overflow: hidden;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Contenedor principal */
+        .container {
+            position: relative;
+        }
+
+        /* Elemento animado de Amor */
+        .valentines {
+            position: relative;
+            top: 50px;
+            cursor: pointer;
+            animation: up 3s linear infinite;
+        }
+
+        /* Animación de movimiento vertical */
+        @keyframes up {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-30%);
+            }
+        }
+
+        /* Diseño del sobre */
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: #f08080;
+            z-index: 0; /* Asegura que el sobre esté debajo de la tapa */
+        }
+
+        /* Tapa frontal del sobre */
+        .envelope:before {
+            background-color: #f08080;
+            content: " ";
+            position: absolute;
+            width: 212px;
+            height: 212px;
+            transform: rotate(45deg);
+            top: -105px;
+            left: 44px;
+            border-radius: 30px 0 0 0;
+            z-index: 3; /* Asegura que la tapa esté sobre la carta antes de abrirse */
+            transition: transform 0.6s ease; /* Añadir transición para la tapa */
+        }
+
+        /* Estilo para la tapa del sobre cuando el sobre está abierto */
+        .valentines.open .envelope:before {
+            transform: rotate(45deg) translateY(-50px); /* Levanta la tapa */
+        }
+
+        /* Tarjeta dentro del sobre */
+        .card {
+            position: absolute;
+            background-color: #eab7b7;
+            width: 270px;
+            height: 170px;
+            top: 5px;
+            left: 15px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+            transition: transform 0.6s ease;
+            transform-origin: center bottom;
+            z-index: 2; /* Asegura que la carta esté debajo de la tapa, pero sobre el sobre */
+        }
+
+        /* Estilo para la tarjeta cuando el sobre está abierto */
+        .valentines.open .card {
+            transform: translateY(-220px); /* Mueve la tarjeta MÁS hacia arriba para que salga por completo */
+        }
+
+        /* Marco punteado decorativo */
+        .card:before {
+            content: " ";
+            position: absolute;
+            border: 3px solid #003049;
+            border-style: dotted;
+            width: 240px;
+            height: 140px;
+            top: 12px;
+            left: 12px;
+        }
+
+        /* Texto estilizado dentro de la tarjeta */
+        .text {
+            position: absolute;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 28px;
+            text-align: center;
+            line-height: 25px;
+            color: #003049;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box; /* Para que el padding no desborde */
+        }
+        
+        /* Corazón formado por un cuadrado y dos círculos */
+        .heart {
+            background-color: #d62828;
+            display: inline-block;
+            height: 30px;
+            margin: 0 10px;
+            position: relative;
+            transform: rotate(-45deg);
+            width: 30px;
+        }
+        /* Partes superiores del corazón */
+        .heart:before, .heart:after {
+            content: " ";
+            background-color: #d62828;
+            border-radius: 50%;
+            height: 30px;
+            position: absolute;
+            width: 30px;
+        }
+
+        .heart:before {
+            top: -15px;
+            left: 0;
+        }
+
+        .heart:after {
+            left: 15px;
+            top: 0;
+        }
+
+        /* Contenedor de corazones flotantes */
+        .hearts {
+            position: absolute;
+            top: 0px; /* Ajusta la posición para que estén por encima del sobre */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            text-align: center;
+            z-index: 4; /* Asegura que los corazones estén encima de todo */
+        }
+    </style>
+</head>
+<body>
+    <div class="valentines">
+        <div class="envelope"></div>
+        <div class="card">
+            <div class="text">
+                <p>Eres la estrella mas brillante y bella entre todas las existentes, la unica que mis ojos quieren ver y de la que mi cabeza quiere saber.</p>
+            </div>
+        </div>
+        <div class="hearts">
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const valentines = document.querySelector('.valentines');
+            valentines.addEventListener('click', () => {
+                valentines.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>
